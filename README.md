@@ -1,6 +1,6 @@
 # SQLiPecker
 
-**Automated Black-Box SQL Injection Detection via Multi-Agent LLM Collaboration**
+**SQLiPecker:Automated Black-Box SQL Injection Detection via Multi-Agent LLM Collaboration**
 
 SQLiPecker is a multi-agent framework that leverages Large Language Models (LLMs) to automate black-box SQL injection vulnerability detection. By orchestrating specialized agents—each responsible for a distinct phase of the testing pipeline—SQLiPecker achieves intelligent, adaptive, and accurate SQL injection detection without requiring access to source code or database schemas.
 
