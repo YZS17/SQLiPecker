@@ -160,23 +160,12 @@ python sqli_main.py --url "http://example.com/page.php?id=1" --model deepseek-ch
 | `--log-dir` | Log output directory | `logs` |
 
 ## Supported Models
-
-| Provider | Models |
-|----------|--------|
-| OpenAI | GPT-4, GPT-4o, GPT-4o-mini, GPT-3.5-Turbo |
-| Anthropic | Claude 3.5/3.7 Sonnet, Claude 3 Haiku, Claude Sonnet 4, Claude Haiku 4.5 |
-| DeepSeek | DeepSeek-Chat, DeepSeek-R1 |
-| Google | Gemini 2.0/2.5 Pro, Gemini 2.0/2.5 Flash |
-| Alibaba | Qwen-Plus, Qwen-Max, Qwen3-235B |
-| xAI | Grok-3, Grok-3-mini |
-| Moonshot | Moonshot-v1-8k |
-| Zhipu AI | GLM-4 |
-| ByteDance | Doubao-Pro |
-| Baichuan | Baichuan2-Turbo |
-| iFlytek | SparkDesk-v3.5 |
-| Tencent | Hunyuan-Pro |
-| Baidu | Ernie-4.0-8K |
-| Meta | Llama 3.3-70B (local deployment) |
+- OpenAI
+- Anthropic
+- DeepSeek
+- Google
+- Qwen
+- xAI
 
 ## Project Structure
 
