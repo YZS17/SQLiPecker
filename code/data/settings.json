@@ -1,0 +1,19 @@
+{
+    "notifications": true,
+    "logging": true,
+    "theme": "light",
+    "max_log_files": 50,
+    "auto_clear_logs": false,
+    "default_model": "gpt-3.5-turbo-0125",
+    "timeout": 30,
+    "proxy": "",
+    "display_task_tree": true,
+    "user_settings": {
+        "XU17": {
+            "notifications": true,
+            "logging": true,
+            "theme": "dark",
+            "proxy": ""
+        }
+    }
+}

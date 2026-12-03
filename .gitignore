@@ -1,0 +1,5 @@
+# local env / secrets
+.env
+*.pyc
+__pycache__/
+*.log

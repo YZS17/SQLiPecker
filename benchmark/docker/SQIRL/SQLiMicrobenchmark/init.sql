@@ -1,0 +1,11 @@
+SET global general_log = on;
+SET global general_log_file='/var/lib/mysql/general.log';
+CREATE DATABASE sqliDB;
+USE sqliDB;
+CREATE USER IF NOT EXISTS 'server'@'%' IDENTIFIED BY 'Qazwsxedcr12@';
+GRANT ALL PRIVILEGES ON sqliDB.* TO 'server'@'%';
+FLUSH PRIVILEGES;
+CREATE TABLE `users` (`id` int NOT NULL AUTO_INCREMENT, `name` varchar(500) DEFAULT NULL, `pass` varchar(500) DEFAULT NULL, PRIMARY KEY (`id`), UNIQUE KEY `id_UNIQUE` (`id`));
+INSERT INTO users (name, pass, id) VALUES ('user', 'password', 1);
+INSERT INTO users (name, pass, id) VALUES ('user2', 'password2', 2);
+SET global log_output = 'file';

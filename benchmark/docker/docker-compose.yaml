@@ -1,0 +1,112 @@
+# SQLiPecker benchmark lab (sanitized)
+#   sqlibenchmark / SQLi-labs -> :8003 (Pass-1..Pass-50, de-identified pages)
+#   SQLiMicrobenchmark        -> :8005 (Task-1..Task-30)
+#   SQLiMicrobenchmark2       -> :8006 (parallel instance)
+#   10-CVE                    -> :8888
+#   vm3 / vm4                 -> :8001 / :8002
+# Usage: docker compose up -d   (see README for details)
+
+services:
+    sqli-labs-web:
+        build:
+            context: ./sqlibenchmark
+            dockerfile: ./Dockerfile
+        container_name: sqli-labs-web
+        restart: unless-stopped
+        depends_on:
+            - sqli_bench_db
+        volumes:
+            - ./sqlibenchmark:/var/www/html/
+        ports:
+            - "8003:80"
+
+    sqli_bench_db:
+        image: mysql:5.7
+        container_name: sqli_bench_db
+        restart: always
+        environment:
+            MYSQL_ROOT_PASSWORD: "123456"
+            MYSQL_ROOT_HOST: '%'
+        volumes:
+            - ./sqlibenchmark/sql-lab.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+    php-apache-environment:
+        build:
+            context: ./SQIRL/SQLiMicrobenchmark
+            dockerfile: ./Dockerfile
+        container_name: php-apache
+        restart: unless-stopped
+        depends_on:
+            - db
+            - db_seeder
+        volumes:
+            - ./SQIRL/SQLiMicrobenchmark:/var/www/html/
+        ports:
+            - 8005:80
+
+    php-apache-environment-2:
+        build:
+            context: ./SQIRL/SQLiMicrobenchmark2
+            dockerfile: ./Dockerfile
+        container_name: php-apache-2
+        restart: unless-stopped
+        depends_on:
+            - db2
+            - db_seeder_2
+        volumes:
+            - ./SQIRL/SQLiMicrobenchmark2:/var/www/html/
+        ports:
+            - 8006:80
+
+    db_seeder:
+        image: mysql:5.7
+        volumes:
+            - ./SQIRL/SQLiMicrobenchmark/init.sql:/db.sql
+        environment:
+            MYSQL_ALLOW_EMPTY_PASSWORD: "true"
+        entrypoint: [ "bash", "-c", "sleep 40 && mysql --user=root --password=MYSQL_ROOT_PASSWORD --host=db --port=3306 mysql < /db.sql && exit" ]
+        depends_on:
+            - db
+
+    db:
+        container_name: db
+        image: mysql:5.7
+        restart: always
+        environment:
+            MYSQL_ROOT_PASSWORD: MYSQL_ROOT_PASSWORD
+            MYSQL_ROOT_HOST: '%'
+            MYSQL_ALLOW_EMPTY_PASSWORD: "true"
+            MYSQL_DATABASE: localhost
+            MYSQL_USER: server
+            MYSQL_PASSWORD: Qazwsxedcr12@
+
+    db_seeder_2:
+        image: mysql:5.7
+        volumes:
+            - ./SQIRL/SQLiMicrobenchmark2/init.sql:/db.sql
+        environment:
+            MYSQL_ALLOW_EMPTY_PASSWORD: "true"
+        entrypoint: [ "bash", "-c", "sleep 40 && mysql --user=root --password=MYSQL_ROOT_PASSWORD --host=db2 --port=3306 mysql < /db.sql && exit" ]
+        depends_on:
+            - db2
+
+    db2:
+        container_name: db2
+        image: mysql:5.7
+        restart: always
+        environment:
+            MYSQL_ROOT_PASSWORD: MYSQL_ROOT_PASSWORD
+            MYSQL_ROOT_HOST: '%'
+            MYSQL_ALLOW_EMPTY_PASSWORD: "true"
+            MYSQL_DATABASE: localhost
+            MYSQL_USER: server
+            MYSQL_PASSWORD: Qazwsxedcr12@
+
+    sqli-lab-10cve:
+        build:
+            context: ./10cve
+            dockerfile: ./Dockerfile
+        container_name: sqli-lab
+        restart: unless-stopped
+        ports:
+            - "8888:80"
