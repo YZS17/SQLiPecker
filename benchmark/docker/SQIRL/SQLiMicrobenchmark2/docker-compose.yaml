@@ -1,0 +1,40 @@
+version: '3.8'
+services:
+    php-apache-environment-2:
+        container_name: php-apache-2
+        build:
+            context: ./
+            dockerfile: ./Dockerfile
+        depends_on:
+            - db2
+            - db_seeder_2
+        volumes:
+            - ./:/var/www/html/
+        ports:
+            - 8006:80
+        restart: unless-stopped
+    db_seeder_2:
+        image: mysql:5.7
+        volumes:
+          - ./init.sql:/db.sql
+        environment:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "true"
+        entrypoint: [ "bash", "-c", "sleep 40 && mysql --user=root --password=MYSQL_ROOT_PASSWORD --host=db2 --port=3306 mysql < /db.sql && exit"]
+        depends_on:
+          - db2
+    db2:
+        container_name: db2
+        image: mysql:5.7
+        restart: always
+        environment:
+            MYSQL_ROOT_PASSWORD: MYSQL_ROOT_PASSWORD
+            MYSQL_ROOT_HOST: '%'
+            MYSQL_ALLOW_EMPTY_PASSWORD: "true"
+            MYSQL_DATABASE: localhost
+            MYSQL_USER: server
+            MYSQL_PASSWORD: Qazwsxedcr12@
+            LOG_RAW: ON
+        volumes:
+            - ./mysql:/var/lib/mysql
+        ports:
+            - "9907:3306"

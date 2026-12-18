@@ -1,0 +1,27 @@
+<?php
+// 引入请求记录器
+include("request_logger.php");
+
+?>
+<html>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Home</title>
+</HEAD>
+<body bgcolor="#000000">
+<div style=" margin-top:50px;color:#FFF; font-size:40px; text-align:center"><font color="#FF0000">
+<center>
+
+<br>
+<br>
+<font size="4">
+<a href="login.php">Go Back and Try again</a>
+</font>
+
+<br>
+<br>
+
+<br>
+
+</center>
+</body>
+</html>

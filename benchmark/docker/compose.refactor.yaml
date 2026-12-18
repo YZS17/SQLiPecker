@@ -1,0 +1,26 @@
+services:
+  sqli-refactor-web:
+    build: ./sqlibenchmark
+    container_name: sqli-refactor-web
+    restart: unless-stopped
+    depends_on:
+      - sqli-refactor-db
+    volumes:
+      - ./sqlibenchmark:/var/www/html/
+      - ./sqlibenchmark/lab-accesslog.conf:/etc/apache2/conf-enabled/zz-lab-accesslog.conf:ro
+    ports:
+      - "8007:80"
+
+  sqli-refactor-db:
+    image: mysql:5.7
+    container_name: sqli-refactor-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: "123456"
+      MYSQL_ROOT_HOST: "%"
+    volumes:
+      - ./sqlibenchmark/sql-lab.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      default:
+        aliases:
+          - sqli_bench_db

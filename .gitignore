@@ -1,0 +1,10 @@
+# local env / secrets
+.env
+*.pyc
+__pycache__/
+*.log
+
+# benchmark runtime artifacts
+request_count.txt
+request_log.txt
+result.txt

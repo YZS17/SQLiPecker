@@ -1,0 +1,13 @@
+{
+  "model": "deepseek-v4-flash",
+  "reasoning_model": null,
+  "general_model": null,
+  "cookie": null,
+  "log_dir": "logs",
+  "test_db": "no",
+  "gen_report": "no",
+  "use_waf": true,
+  "use_vote_agent": true,
+  "show_task_tree": false,
+  "use_langfuse": false
+}
